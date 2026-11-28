@@ -194,7 +194,7 @@
 
     <div style="position: relative; margin-bottom: 15px;">
       <i class="fas fa-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #A3AED0;"></i>
-      <input type="text" id="buscarVisitanteInput" onkeyup="" placeholder="Buscar por nombre, cédula, empresa o código GV..." style="width: 100%; padding: 11px 15px 11px 38px; border: 1px solid #e0e6ed; border-radius: 25px; font-size: 13px; outline: none; box-sizing: border-box;">
+      <input type="text" id="buscarVisitanteInput" onkeyup="renderizarVisitantes()" placeholder="Buscar por nombre, cédula, empresa o código GV..." style="width: 100%; padding: 11px 15px 11px 38px; border: 1px solid #e0e6ed; border-radius: 25px; font-size: 13px; outline: none; box-sizing: border-box;">
     </div>
 
     <div id="contenedorListaVisitantes" style="overflow-y: auto; flex: 1; padding-right: 4px;">
@@ -609,7 +609,7 @@ async function abrirModalVisitantes() {
 
     if (res && res.exito) {
       listaVisitantesGlobal = res.datos || [];
-      ;
+      renderizarVisitantes();
     } else {
       contenedor.innerHTML = '<p style="text-align: center; color: #e74c3c; padding: 20px;">No se pudo cargar la lista de visitantes.</p>';
     }
