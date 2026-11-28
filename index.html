@@ -640,29 +640,15 @@ function renderizarVisitantes() {
   let html = '';
   filtrados.forEach(v => {
     const estadoUpper = (v.estado || 'PENDIENTE').toUpperCase().trim();
-    let colorEstadoBg = '#64748B'; // Gris pizarra para PENDIENTE
-    let iconoEstado = 'fa-hourglass-half';
+    let colorEstadoBg = '#f39c12'; // Naranja para PENDIENTE
+    let iconoEstado = 'fa-clock';
 
     if (estadoUpper === 'APROBADO') {
       colorEstadoBg = '#16A34A';   // Verde
       iconoEstado = 'fa-check-circle';
-    } else if (estadoUpper === 'VENCIDO') {
-      colorEstadoBg = '#D97706';   // Naranja ámbar intenso
-      iconoEstado = 'fa-clock';
     } else if (estadoUpper === 'RECHAZADO') {
-      colorEstadoBg = '#991B1B';   // Rojo oscuro
+      colorEstadoBg = '#DC2626';   // Rojo
       iconoEstado = 'fa-times-circle';
-    }
-
-    // Línea discreta de Seguridad Social
-    let lineaSS = '';
-    if (!v.fechaPagoSS || v.fechaPagoSS === 'Sin fecha registrada') {
-      lineaSS = `<div><i class="fas fa-shield-alt" style="width: 16px; color: #A3AED0;"></i> Seg. Social: <span style="color: #94a3b8;">Sin fecha registrada</span></div>`;
-    } else if (typeof v.diasRestantesSS === 'number' && v.diasRestantesSS < 0) {
-      const diasVencidos = Math.abs(v.diasRestantesSS);
-      lineaSS = `<div style="color: #DC2626;"><i class="fas fa-shield-alt" style="width: 16px; color: #DC2626;"></i> Seg. Social: ${v.fechaPagoSS} (<strong>Vencida hace ${diasVencidos} ${diasVencidos === 1 ? 'día' : 'días'}</strong>)</div>`;
-    } else {
-      lineaSS = `<div><i class="fas fa-shield-alt" style="width: 16px; color: #A3AED0;"></i> Seg. Social: ${v.fechaPagoSS} (Vence: ${v.fechaVencimientoSS})</div>`;
     }
 
     const bloqueObs = v.observaciones
@@ -680,7 +666,6 @@ function renderizarVisitantes() {
           <div><i class="fas fa-tag" style="width: 16px; color: #A3AED0;"></i> Tipo: <span style="background: #eef2f7; color: #2B3674; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;">${v.tipoIngreso}</span></div>
           <div><i class="fas fa-building" style="width: 16px; color: #A3AED0;"></i> Empresa: ${v.empresa}</div>
           <div><i class="fas fa-sitemap" style="width: 16px; color: #A3AED0;"></i> Área: ${v.area} &nbsp;|&nbsp; ARL: ${v.arl}</div>
-          ${lineaSS}
         </div>
         ${bloqueObs}
         <div style="border-top: 1px dashed #e0e6ed; margin-top: 10px; padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
