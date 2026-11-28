@@ -640,12 +640,15 @@ function renderizarVisitantes() {
   let html = '';
   filtrados.forEach(v => {
     const estadoUpper = (v.estado || 'PENDIENTE').toUpperCase().trim();
-    let colorEstadoBg = '#f39c12'; // Naranja para PENDIENTE
+    let colorEstadoBg = '#f39c12'; // Amarillo/Naranja para PENDIENTE
     let iconoEstado = 'fa-clock';
 
     if (estadoUpper === 'APROBADO') {
       colorEstadoBg = '#16A34A';   // Verde
       iconoEstado = 'fa-check-circle';
+    } else if (estadoUpper === 'VENCIDO') {
+      colorEstadoBg = '#d35400';   // Naranja oscuro
+      iconoEstado = 'fa-calendar-times';
     } else if (estadoUpper === 'RECHAZADO') {
       colorEstadoBg = '#DC2626';   // Rojo
       iconoEstado = 'fa-times-circle';
